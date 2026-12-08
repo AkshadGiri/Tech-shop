@@ -1,49 +1,83 @@
-import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
-import { addToCart, getStorageProduct } from '../store/actions/products';
-import Hero from '../components/Hero';
-import singleProductImg from '../images/singleProductBcg.jpeg';
+import React from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { motion } from 'framer-motion';
+import { FaShoppingBag, FaArrowLeft, FaTruck, FaUndo, FaShieldAlt } from 'react-icons/fa';
+import { Page, Reveal } from '../components/Fx';
+import Product from '../components/Product';
+import { addToCart } from '../store/store';
+import { items } from '../store/productData';
+import Default from './Default';
 
-function SingleProductPage() {
+const EASE = [0.22, 1, 0.36, 1];
+
+export default function SingleProductPage() {
+  const { id } = useParams();
   const dispatch = useDispatch();
-  const { product, loading } = useSelector((state) => ({
-    product: state.products.singleProduct,
-    loading: state.products.loading,
-  }));
+  const product = items.find((i) => String(i.id) === id);
+  if (!product) return <Default />;
 
-  useEffect(() => {
-    dispatch(getStorageProduct());
-  }, [dispatch]);
+  const related = items.filter((i) => i.id !== product.id && i.company === product.company)
+    .concat(items.filter((i) => i.id !== product.id && i.company !== product.company))
+    .slice(0, 3);
 
   return (
-    <>
-      <Hero img={singleProductImg} title="single product" />
-      {loading && <h1>product is loading...</h1>}
-      <section className="py-5">
+    <Page>
+      <section className="container" style={{ paddingTop: 'calc(var(--nav-h) + 50px)' }}>
+        <Link to="/products" className="crumbs" style={{ alignItems: 'center' }}>
+          <FaArrowLeft /> Back to products
+        </Link>
+        <div className="single">
+          <motion.div
+            className="single-media glass"
+            initial={{ opacity: 0, scale: 0.9, rotate: -4 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 0.8, ease: EASE }}
+          >
+            <motion.img
+              src={product.image}
+              alt={product.title}
+              animate={{ y: [0, -16, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          </motion.div>
+          <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.15, ease: EASE }}>
+            <span className="brand" style={{ color: 'var(--cyan)', letterSpacing: '.2em', textTransform: 'uppercase', fontWeight: 600, fontSize: '.8rem' }}>
+              {product.company}
+            </span>
+            <h1>{product.title}</h1>
+            <div style={{ display: 'flex', gap: '.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <span className="price">${product.price}</span>
+              {product.freeShipping && <span className="chip-tag green">Free shipping</span>}
+              {product.featured && <span className="chip-tag hot">Bestseller</span>}
+            </div>
+            <p className="desc">{product.description}</p>
+            <div className="perks">
+              <div><FaTruck />{product.freeShipping ? 'Free delivery' : 'Fast delivery'}</div>
+              <div><FaUndo />30-day returns</div>
+              <div><FaShieldAlt />1-year warranty</div>
+            </div>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <motion.button whileTap={{ scale: 0.94 }} className="btn btn-primary" onClick={() => dispatch(addToCart(product.id))}>
+                <FaShoppingBag /> Add to cart
+              </motion.button>
+              <Link to="/cart" className="btn btn-ghost">Go to cart</Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
-          <div className="row">
-            <div className="col-10 mx-auto col-sm-8 col-md-6 my-3">
-              <img src={product.image} alt="single product" className="img-fluid" />
-            </div>
-            <div className="col-10 mx-auto col-sm-8 col-md-6 my-3">
-              <h5 className="text-title mb-4">model: {product.title}</h5>
-              <h5 className="text-capitalize text-muted mb-4">company: {product.company}</h5>
-              <h5 className="text-main text-capitalize mb-4">price: ${product.price}</h5>
-              <p className="text-title mt-3">some info about product:</p>
-              <p>{product.description}</p>
-              <button className="main-link m-2" onClick={() => dispatch(addToCart(product.id))}>
-                add to cart
-              </button>
-              <Link to="/products" className="main-link m-2">
-                back to products
-              </Link>
-            </div>
+          <Reveal className="sec-head">
+            <span className="kicker">You may also like</span>
+            <h2>Related <span className="grad-text">products</span></h2>
+          </Reveal>
+          <div className="products-grid">
+            {related.map((p, i) => <Product key={p.id} product={p} index={i} />)}
           </div>
         </div>
       </section>
-    </>
+    </Page>
   );
 }
-
-export default SingleProductPage;

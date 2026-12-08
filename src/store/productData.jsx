@@ -5,7 +5,7 @@ export const items = [
     price: 10,
     company: 'google',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: true,
     image: '/img/product-0.png',
     freeShipping: true,
@@ -17,7 +17,7 @@ export const items = [
     price: 20,
     company: 'samsung',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
 
     image: '/img/product-1.png',
@@ -30,7 +30,7 @@ export const items = [
     price: 30,
     company: 'htc',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
 
     image: '/img/product-2.png',
@@ -43,7 +43,7 @@ export const items = [
     price: 15,
     company: 'htc',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
 
     image: '/img/product-3.png',
@@ -56,7 +56,7 @@ export const items = [
     price: 45,
     company: 'google',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
 
     image: '/img/product-4.png',
@@ -69,7 +69,7 @@ export const items = [
     price: 55,
     company: 'samsung',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
 
     image: '/img/product-5.png',
@@ -83,7 +83,7 @@ export const items = [
     price: 90,
     company: 'fuji',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: true,
 
     image: '/img/product-6.png',
@@ -96,7 +96,7 @@ export const items = [
     price: 120,
     company: 'canon',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
 
     image: '/img/product-7.png',
@@ -109,7 +109,7 @@ export const items = [
     price: 55,
     company: 'nikon',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
 
     image: '/img/product-8.png',
@@ -122,7 +122,7 @@ export const items = [
     price: 35,
     company: 'acer',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: true,
 
     image: '/img/product-9.png',
@@ -135,7 +135,7 @@ export const items = [
     price: 75,
     company: 'hp',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
 
     image: '/img/product-10.png',
@@ -148,7 +148,7 @@ export const items = [
     price: 110,
     company: 'lenovo',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
     image: '/img/product-11.png',
     freeShipping: false,
@@ -160,7 +160,7 @@ export const items = [
     price: 28,
     company: 'dell',
     description:
-      'Shaman hexagon fam activated charcoal literally cardigan. Pitchfork YOLO man bun hella. Trust fund vexillologist squid put a bird on it man braid, selvage pug. Schlitz kombucha chillwave pug shabby chic cornhole. Try-hard four loko listicle yuccie kitsch small batch narwhal celiac selfies distillery cloud bread farm-to-table art party leggings glossier.',
+      'Crafted for people who care about the details. Premium build quality, all-day performance and a design that looks as good on your desk as it feels in your hand. Backed by our 30-day no-questions return policy and a full 1-year warranty.',
     featured: false,
     image: '/img/product-12.png',
     freeShipping: true,

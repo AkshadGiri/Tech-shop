@@ -1,82 +1,72 @@
-import React from "react";
-import styled from "styled-components";
-import { Link } from "react-router-dom";
-import { FaSearch, FaCartPlus } from "react-icons/fa";
+import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { FaEye, FaShoppingBag } from 'react-icons/fa';
+import { addToCart } from '../store/store';
 
-function Product({ product, onCart, onSingle }) {
+export default function Product({ product, index = 0 }) {
+  const dispatch = useDispatch();
+  const ref = useRef(null);
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const rotateX = useSpring(useTransform(my, [0, 1], [10, -10]), { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-10, 10]), { stiffness: 200, damping: 20 });
+
+  const onMove = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = ref.current.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width);
+    my.set((e.clientY - r.top) / r.height);
+  };
+  const onLeave = () => {
+    mx.set(0.5);
+    my.set(0.5);
+  };
+  const url = `/products/${product.id}`;
+
   return (
-    <ProductWrapper className="col-10 mx-auto col-sm-8 col-md-6 col-lg-4 my-3">
-      <div className="card">
-        <div className="img-container">
-          <img
-            src={product.image}
-            alt="product"
-            className="card-img-top p-5"
-            height="300px"
-          />
-          <div className="product-icons">
-            <Link
-              to={`/products/${product.id}`}
-              onClick={() => onSingle(product.id)}
+    <motion.div
+      className="card"
+      layout
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      transition={{ duration: 0.5, delay: (index % 6) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <motion.div
+        ref={ref}
+        className="card-inner"
+        style={{ rotateX, rotateY }}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+      >
+        <div className="card-tags">
+          {product.featured && <span className="chip-tag hot">Hot</span>}
+          {product.freeShipping && <span className="chip-tag green">Free ship</span>}
+        </div>
+        <div className="quick">
+          <Link to={url} aria-label={`View ${product.title}`}><FaEye /></Link>
+        </div>
+        <Link to={url} className="card-media">
+          <img src={product.image} alt={product.title} loading="lazy" />
+        </Link>
+        <div className="card-body">
+          <span className="brand">{product.company}</span>
+          <h3><Link to={url}>{product.title}</Link></h3>
+          <div className="card-foot">
+            <span className="price">${product.price}</span>
+            <motion.button
+              className="add-btn"
+              whileTap={{ scale: 0.8, rotate: -12 }}
+              onClick={() => dispatch(addToCart(product.id))}
+              aria-label={`Add ${product.title} to cart`}
             >
-              <FaSearch className="icon" />
-            </Link>
-            <FaCartPlus className="icon" onClick={() => onCart(product.id)} />
+              <FaShoppingBag />
+            </motion.button>
           </div>
         </div>
-        <div className="card-body d-flex justify-content-between">
-          <p className="mb-0">{product.title}</p>
-          <p className="mb-0 text-main">${product.price}</p>
-        </div>
-      </div>
-    </ProductWrapper>
+      </motion.div>
+    </motion.div>
   );
 }
-
-const ProductWrapper = styled.div`
-  .card {
-    box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.3);
-    transition: var(--mainTransition);
-    height: 100%;
-  }
-  .card:hover {
-    box-shadow: 7px 10px 5px 0px rgba(0, 0, 0, 0.5);
-    cursor: pointer;
-  }
-  .card-img-top {
-    transition: var(--mainTransition);
-  }
-  .card:hover .card-img-top {
-    transform: scale(1.15);
-    opacity: 0.2;
-  }
-  .img-container {
-    position: relative;
-  }
-  .product-icons {
-    transition: var(--mainTransition);
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-  }
-  .icon {
-    font-size: 2.5rem;
-    margin: 1rem;
-    padding: 0.5rem;
-    color: var(--primaryColor);
-    background: var(--mainBlack);
-    border-radius: 0.5rem;
-  }
-  .card:hover .product-icons {
-    opacity: 1;
-  }
-  .card-body {
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-  }
-`;
-
-export default Product;

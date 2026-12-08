@@ -1,64 +1,57 @@
 import React from 'react';
-import styled from 'styled-components';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { handleSidebar } from '../store/actions/products';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaTimes, FaArrowRight, FaBolt } from 'react-icons/fa';
+import { toggleSidebar } from '../store/store';
+import { linkData } from '../store/linkData';
 
-function Sidebar() {
+const links = [...linkData, { id: 9, text: 'Cart', path: '/cart' }];
+
+export default function Sidebar() {
   const dispatch = useDispatch();
-  const { links, sideBarOpen } = useSelector((state) => ({
-    links: state.products.links,
-    sideBarOpen: state.products.sideBarOpen,
-  }));
+  const open = useSelector((s) => s.shop.sidebarOpen);
+  const close = () => dispatch(toggleSidebar(false));
 
   return (
-    <SideWrapper show={sideBarOpen}>
-      <ul>
-        {links.map((link) => (
-          <li key={link.id}>
-            <Link to={link.path} className="sidebar-link" onClick={() => dispatch(handleSidebar())}>
-              {link.text}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </SideWrapper>
+    <AnimatePresence>
+      {open && (
+        <>
+          <motion.div
+            className="backdrop"
+            onClick={close}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          />
+          <motion.aside
+            className="drawer left"
+            initial={{ x: '-100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '-100%' }}
+            transition={{ type: 'spring', stiffness: 300, damping: 34 }}
+          >
+            <div className="drawer-head">
+              <div className="logo"><span className="logo-mark"><FaBolt /></span>Menu</div>
+              <button className="icon-btn" onClick={close} aria-label="Close menu"><FaTimes /></button>
+            </div>
+            <div className="drawer-body">
+              {links.map((l, i) => (
+                <motion.div
+                  key={l.id}
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.08 * i + 0.1 }}
+                >
+                  <NavLink to={l.path} end={l.path === '/'} className="side-link" onClick={close}>
+                    {l.text} <FaArrowRight style={{ fontSize: '1rem', opacity: 0.5 }} />
+                  </NavLink>
+                </motion.div>
+              ))}
+            </div>
+          </motion.aside>
+        </>
+      )}
+    </AnimatePresence>
   );
 }
-
-const SideWrapper = styled.nav`
-  position: fixed;
-  top: 60px;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--mainGrey);
-  z-index: 1;
-  border-right: 4px solid var(--primaryColor);
-  transition: var(--mainTransition);
-  transform: ${(props) => (props.show ? 'translateX(0)' : 'translateX(-100%)')};
-  ul {
-    list-style-type: none;
-    padding: 0 !important;
-  }
-  .sidebar-link {
-    display: block;
-    font-size: 1.5rem;
-    color: var(--mainBlack);
-    text-transform: capitalize;
-    padding: 0.5rem 1.5rem;
-    background: transparent;
-    transition: var(--mainTransition);
-  }
-  .sidebar-link:hover {
-    background: var(--primaryColor);
-    color: var(--mainWhite);
-    padding: 0.5rem 1.5rem 0.5rem 2.5rem;
-    text-decoration: none;
-  }
-  @media (min-width: 576px) {
-    width: 20rem;
-  }
-`;
-
-export default Sidebar;
