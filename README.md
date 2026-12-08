@@ -1,5 +1,7 @@
 # ⚡ TechShop
 
+**🔗 Live demo: https://react-tech-shop-kappa.vercel.app**
+
 A modern, animated e-commerce demo built with **React 18, Redux Toolkit, React Router and Framer Motion**.
 
 ## Features
